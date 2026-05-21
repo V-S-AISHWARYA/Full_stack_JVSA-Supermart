@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JVSA Supermart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="auth-overlay" id="authGateway">
+        <div class="auth-card" id="loginBox">
+            <div class="auth-logo"><i class="fa-solid fa-bolt"></i> JVSA <span>Supermart</span></div>
+            <form id="loginForm">
+                <div class="input-field">
+                    <label>Email Address</label>
+                    <input type="email" id="authEmail" required placeholder="sukumaranadvt@gmail.com">
+                </div>
+                <div class="input-field">
+                    <label>Secure Password</label>
+                    <input type="password" id="authPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="auth-submit-btn">Login & Continue</button>
+            </form>
+            <p class="auth-switch-text">New to JVSA? <a href="#" onclick="toggleAuthScreens('register')">Create account</a></p>
+        </div>
+
+        <div class="auth-card hidden" id="registerBox">
+            <div class="auth-logo"><i class="fa-solid fa-bolt"></i> JVSA <span>Supermart</span></div>
+            <form id="registerForm">
+                <div class="input-field">
+                    <label>Your Full Name</label>
+                    <input type="text" id="regName" required placeholder="Sukumaran">
+                </div>
+                <div class="input-field">
+                    <label>Email Address</label>
+                    <input type="email" id="regEmail" required placeholder="name@domain.com">
+                </div>
+                <div class="input-field">
+                    <label>Create Password</label>
+                    <input type="password" id="regPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="auth-submit-btn register-btn">Register Account</button>
+            </form>
+            <p class="auth-switch-text">Have an account? <a href="#" onclick="toggleAuthScreens('login')">Log in</a></p>
+        </div>
+    </div>
+
+    <div class="app-container hidden" id="mainApplicationApp">
+        <header>
+            <div class="navbar">
+                <div class="logo" onclick="showScreen('storefront')">
+                    <i class="fa-solid fa-bolt"></i> JVSA <span>Supermart</span>
+                </div>
+                <div class="search-wrapper" id="navSearchWrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="marketSearchInput" placeholder="Search for groceries, dairy, or bakery...">
+                </div>
+                <div class="header-right-actions">
+                    <span class="user-greeting" id="userGreetingField" onclick="showScreen('orders')">
+                        <i class="fa-regular fa-circle-user"></i> Guest
+                    </span>
+                    <button class="cart-trigger-btn" onclick="showScreen('cart')">
+                        <i class="fa-solid fa-bag-shopping"></i> <span id="basketSummaryCount">0 Items</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div id="storefrontView" class="page-view">
+            <div class="category-filter-strip">
+                <div class="filter-pill active" onclick="filterCategory('All')">All Categories</div>
+                <div class="filter-pill" onclick="filterCategory('Fruits')">Fruits</div>
+                <div class="filter-pill" onclick="filterCategory('Vegetables')">Vegetables</div>
+                <div class="filter-pill" onclick="filterCategory('Dairy')">Dairy</div>
+                <div class="filter-pill" onclick="filterCategory('Bakery')">Bakery</div>
+            </div>
+            
+            <main class="content-bound">
+                <h2 class="section-title" id="catalogueTitle">Trending Grocery Catalog</h2>
+                <div class="catalog-grid" id="catalogDisplayGrid"></div>
+            </main>
+        </div>
+
+        <div id="cartView" class="page-view hidden">
+            <main class="content-bound narrow-layout">
+                <button class="back-btn" onclick="showScreen('storefront')"><i class="fa-solid fa-arrow-left"></i> Continue Shopping</button>
+                <h2 class="page-heading">Your Checkout Basket</h2>
+                
+                <div id="cartPageListGrid" class="cart-page-grid"></div>
+                
+                <div class="cart-summary-card">
+                    <div class="summary-line"><span>Subtotal Value:</span><span id="cartPageSubtotal" class="bold-price">₹0.00</span></div>
+                    <div class="summary-line"><span>Delivery Convenience:</span><span class="free-badge">FREE (10 Mins)</span></div>
+                    <button class="action-checkout-btn" onclick="executeCheckoutPayment()">Proceed to Place Order</button>
+                </div>
+            </main>
+        </div>
+
+        <div id="ordersView" class="page-view hidden">
+            <main class="content-bound narrow-layout">
+                <button class="back-btn" onclick="showScreen('storefront')"><i class="fa-solid fa-arrow-left"></i> Back to Store</button>
+                <h2 class="page-heading">Customer Account Dashboard</h2>
+                
+                <div class="profile-card">
+                    <h3><i class="fa-solid fa-id-card"></i> Member Profile</h3>
+                    <p><strong>Display Name:</strong> <span id="profileNameDisplay">-</span></p>
+                    <p><strong>Account Identity:</strong> <span id="profileEmailDisplay">-</span></p>
+                </div>
+                
+                <h3 class="sub-heading"><i class="fa-solid fa-clock-rotate-left"></i> Live Order Logs</h3>
+                <div id="ordersHistoryContainer"></div>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

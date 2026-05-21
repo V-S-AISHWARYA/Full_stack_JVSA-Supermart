@@ -1,0 +1,441 @@
+/* ================= GLOBAL SYSTEM DESIGN VARIABLES ================= */
+:root {
+    --zepto-green: #0c831f;
+    --zepto-orange: #ff3f6c;
+    --bg-light: #f4f6fb;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --white: #ffffff;
+    --border-color: #e5e7eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ================= AUTHENTICATION LAYOUT OVERLAYS ================= */
+.auth-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0a3d13 0%, #031406 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.auth-card {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--zepto-green);
+}
+.auth-logo span { color: var(--zepto-orange); }
+
+.input-field {
+    margin-bottom: 1.25rem;
+}
+
+.input-field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--text-main);
+}
+
+.input-field input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.input-field input:focus {
+    border-color: var(--zepto-green);
+}
+
+.auth-submit-btn {
+    width: 100%;
+    padding: 0.85rem;
+    background: var(--zepto-green);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+.auth-submit-btn.register-btn { background: var(--zepto-orange); }
+
+.auth-switch-text {
+    text-align: center;
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+.auth-switch-text a { color: var(--zepto-green); font-weight: bold; text-decoration: none; }
+
+/* ================= GLOBAL APP HEADER & NAVIGATION ================= */
+header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    gap: 2rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    cursor: pointer;
+    color: var(--zepto-green);
+    white-space: nowrap;
+}
+.logo span { color: var(--zepto-orange); }
+
+.search-wrapper {
+    flex-grow: 1;
+    position: relative;
+    max-width: 600px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+#marketSearchInput {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.8rem;
+    border: 1px solid var(--border-color);
+    background: #f8fafc;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.header-right-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.user-greeting {
+    font-weight: 700;
+    color: var(--text-main);
+    cursor: pointer;
+}
+.user-greeting:hover { color: var(--zepto-green); }
+
+.cart-trigger-btn {
+    background: var(--zepto-green);
+    color: var(--white);
+    border: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ================= PREMIUM ADAPTABLE MENU BAR ================= */
+.category-filter-strip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--white);
+    padding: 0;
+    margin: 1.5rem auto;
+    max-width: 800px;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.filter-pill {
+    flex: 1;
+    text-align: center;
+    padding: 1rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border-right: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.filter-pill:last-child {
+    border-right: none;
+}
+
+.filter-pill:hover {
+    background: rgba(12, 131, 31, 0.06);
+    color: var(--zepto-green);
+}
+
+.filter-pill.active {
+    background: var(--zepto-green);
+    color: var(--white);
+}
+
+/* ================= CONTAINERS & RESPONSIVE GRID ================= */
+.content-bound {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.content-bound.narrow-layout {
+    max-width: 800px;
+}
+
+.section-title, .page-heading {
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ================= PRODUCT DISPLAY CARDS ================= */
+.product-card {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s;
+}
+.product-card:hover { transform: translateY(-3px); }
+
+.product-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+}
+
+.product-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    height: 40px;
+    overflow: hidden;
+}
+
+.product-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.card-action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.price-tag {
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.add-to-bag-btn {
+    border: 1px solid var(--zepto-green);
+    background: var(--white);
+    color: var(--zepto-green);
+    padding: 0.4rem 1.2rem;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.add-to-bag-btn:hover { background: var(--zepto-green); color: var(--white); }
+
+/* ================= DEDICATED CART PAGE GRID ================= */
+.back-btn {
+    background: none;
+    border: 1px solid #d1d5db;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.cart-page-grid {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.cart-page-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid #f3f4f6;
+    gap: 1.5rem;
+}
+.cart-page-row:last-child { border-bottom: none; }
+
+.cart-page-img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #f9fafb;
+}
+
+.cart-item-details { flex-grow: 1; }
+.cart-item-details h4 { font-size: 1rem; margin-bottom: 0.25rem; }
+
+.quantity-controller {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--zepto-green);
+    color: var(--white);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+}
+.quantity-controller button {
+    background: none;
+    border: none;
+    color: var(--white);
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.cart-summary-card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+    font-size: 1.05rem;
+}
+.bold-price { font-weight: 800; font-size: 1.2rem; }
+.free-badge { color: var(--zepto-green); font-weight: 700; }
+
+.action-checkout-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--zepto-green);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+/* ================= ACCOUNT DASHBOARD STYLING ================= */
+.profile-card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+}
+.profile-card h3 { margin-bottom: 1rem; color: var(--zepto-green); }
+.profile-card p { margin-bottom: 0.5rem; font-size: 1rem; }
+
+.sub-heading { margin-bottom: 1rem; }
+
+.order-history-card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    border-bottom: 1px solid #f3f4f6;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive Adaptive Adjustments */
+@media (max-width: 600px) {
+    .category-filter-strip {
+        border-radius: 12px;
+        flex-wrap: wrap;
+        margin: 1rem;
+    }
+    .filter-pill {
+        flex: unset;
+        width: 50%;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        padding: 0.75rem;
+    }
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+}
